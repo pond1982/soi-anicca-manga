@@ -5,6 +5,7 @@ const urlFor=n=>'pages/'+String(n).padStart(3,'0')+'.png'
 const limit=n=>Math.max(1,Math.min(last,Math.trunc(Number(n))||1))
 const read=k=>{try{return localStorage.getItem('kin-'+k)}catch{return null}}
 function save(k,v){try{localStorage.setItem('kin-'+k,v)}catch{}}
+const panning=()=>zoom&&paper.scrollWidth>paper.clientWidth+1
 const fromHash=()=>Number(location.hash.match(/^#p(\d+)$/)?.[1]||0)
 let n=limit(fromHash()||read('page')),flow=read('flow')==='true',zoom=false,timer,touch,waitScroll=false
 const chapter=p=>book.chapters.filter(c=>c[0]<=p).at(-1)
@@ -43,6 +44,7 @@ function go(i,rebuild=false){
   paper.scrollTop=paper.children[n-1].offsetTop
  }else{
   paper.replaceChildren(pic(n));paper.scrollTop=0
+  if(panning())paper.scrollLeft=paper.scrollWidth
   if(n<last){const pre=new Image();pre.src=urlFor(n+1)}
  }
 }
@@ -94,7 +96,7 @@ paper.addEventListener('scroll',()=>{
 },{passive:true})
 paper.ontouchstart=e=>{touch=e.touches.length===1?e.touches[0]:null}
 paper.ontouchend=e=>{
- if(!touch||flow||window.visualViewport?.scale>1)return
+ if(!touch||flow||panning()||window.visualViewport?.scale>1)return
  const d=e.changedTouches[0],dx=d.clientX-touch.clientX,dy=d.clientY-touch.clientY
  if(Math.abs(dx)>60&&Math.abs(dx)>2*Math.abs(dy)){e.preventDefault();go(n+Math.sign(dx))}
  touch=null
@@ -103,6 +105,7 @@ paper.onclick=e=>{
  const img=e.target
  if(img.tagName==='IMG'&&img.complete&&!img.naturalWidth){img.src=urlFor(img.dataset.p)+'?retry='+Date.now();return}
  if(flow||window.visualViewport?.scale>1)return
+ if(panning())return
  const x=e.clientX/innerWidth
  if(x<.38&&n<last)go(n+1)
  else if(x>.62&&n>1)go(n-1)
