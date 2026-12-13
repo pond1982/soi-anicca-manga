@@ -45,3 +45,9 @@ form button{border:1px solid var(--gold);color:var(--gold);min-width:64px}
 
 @media(max-width:660px){#paper.fit img,#paper.stream.fit img{width:155%;max-width:none}#paper.fit:not(.stream) img{max-width:none}}
 @media(min-width:900px){#notice{bottom:12px;left:132px;transform:none;font-size:12px;padding:7px 10px}}
+
+#edition{color:var(--gold);border:1px solid #ddbd8366;border-radius:3px;margin-left:12px;font-size:12px;padding:1px 7px}
+#swap{display:inline-block;color:var(--gold);padding:8px 0;text-underline-offset:4px;font-size:15px}
+#chapter1{font-weight:normal;color:var(--gold)}
+@media(max-width:840px){#edition{display:none}}
+@media(max-width:375px){#chapter{max-width:120px;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}}

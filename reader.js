@@ -1,10 +1,11 @@
 'use strict'
 const $=s=>document.querySelector(s)
 const paper=$('#paper'),dialog=$('dialog'),last=book.pages
-const urlFor=n=>'pages/'+String(n).padStart(3,'0')+'.png'
+const urlFor=n=>(isOriginal?'pages/':'v2/')+String(n).padStart(3,'0')+(isOriginal?'.png':'.webp')
 const limit=n=>Math.max(1,Math.min(last,Math.trunc(Number(n))||1))
-const read=k=>{try{return localStorage.getItem('kin-'+k)}catch{return null}}
-function save(k,v){try{localStorage.setItem('kin-'+k,v)}catch{}}
+const storagePrefix=isOriginal?'kin-':'kin-v2-'
+const read=k=>{try{return localStorage.getItem(storagePrefix+k)}catch{return null}}
+function save(k,v){try{localStorage.setItem(storagePrefix+k,v)}catch{}}
 const panning=()=>zoom&&paper.scrollWidth>paper.clientWidth+1
 const fromHash=()=>Number(location.hash.match(/^#p(\d+)$/)?.[1]||0)
 let n=limit(fromHash()||read('page')),flow=read('flow')==='true',zoom=false,timer,touch,waitScroll=false
@@ -44,10 +45,17 @@ function go(i,rebuild=false){
   paper.scrollTop=paper.children[n-1].offsetTop
  }else{
   paper.replaceChildren(pic(n));paper.scrollTop=0
-  if(panning())paper.scrollLeft=paper.scrollWidth
+  if(panning())paper.scrollLeft=isOriginal?paper.scrollWidth:0
   if(n<last){const pre=new Image();pre.src=urlFor(n+1)}
  }
 }
+const badge=$('#edition')
+badge.textContent=isOriginal?'ฉบับแรก':'ฉบับขยาย'
+const swap=$('#swap')
+swap.textContent=isOriginal?'อ่านฉบับขยาย · 270 หน้า →':'อ่านฉบับแรก · 134 หน้า →'
+swap.href=isOriginal?'./index.html':'?edition=1'
+$('#directions').textContent=(isOriginal?'อ่านช่องจากขวาไปซ้าย':'อ่านช่องจากซ้ายไปขวา')+' · แตะขวา กด → หรือปัดไปทางซ้ายเพื่อไปหน้าถัดไป'
+if(isOriginal)$('#chapter1').textContent='ฉบับแรก'
 function menu(){dialog.showModal();$('#close').focus()}
 for(const [i,title,label] of book.chapters){
  const b=document.createElement('button')
@@ -111,5 +119,5 @@ paper.onclick=e=>{
  else if(x<.38)$('#prev').click()
  else $('#zoom').click()
 }
-if(!read('page'))tell('แตะซ้ายเพื่อย้อนกลับ  ·  แตะขวาเพื่อไปต่อ')
+if(!read('page'))tell(isOriginal?'แตะซ้ายเพื่อย้อนกลับ  ·  แตะขวาเพื่อไปต่อ':'อ่านจากซ้ายไปขวา  ·  แตะขวาเพื่อไปต่อ')
 go(n,true)
