@@ -75,8 +75,8 @@ $('#share').onclick=async()=>{
 addEventListener('hashchange',()=>go(fromHash()))
 addEventListener('keydown',e=>{
  if(dialog.open||e.metaKey||e.ctrlKey||e.altKey)return
- if(e.key==='ArrowLeft')go(n+1)
- else if(e.key==='ArrowRight')go(n-1)
+ if(e.key==='ArrowRight')go(n+1)
+ else if(e.key==='ArrowLeft')go(n-1)
  else if(e.key==='Home')go(1)
  else if(e.key==='End')go(last)
  else if(e.key==='c')menu()
@@ -98,7 +98,7 @@ paper.ontouchstart=e=>{touch=e.touches.length===1?e.touches[0]:null}
 paper.ontouchend=e=>{
  if(!touch||flow||panning()||window.visualViewport?.scale>1)return
  const d=e.changedTouches[0],dx=d.clientX-touch.clientX,dy=d.clientY-touch.clientY
- if(Math.abs(dx)>60&&Math.abs(dx)>2*Math.abs(dy)){e.preventDefault();go(n+Math.sign(dx))}
+ if(Math.abs(dx)>60&&Math.abs(dx)>2*Math.abs(dy)){e.preventDefault();go(n-Math.sign(dx))}
  touch=null
 }
 paper.onclick=e=>{
@@ -107,9 +107,9 @@ paper.onclick=e=>{
  if(flow||window.visualViewport?.scale>1)return
  if(panning())return
  const x=e.clientX/innerWidth
- if(x<.38&&n<last)go(n+1)
- else if(x>.62&&n>1)go(n-1)
+ if(x>.62)$('#next').click()
+ else if(x<.38)$('#prev').click()
  else $('#zoom').click()
 }
-if(!read('page'))tell('อ่านจากขวาไปซ้าย  ·  แตะด้านซ้ายเพื่อไปต่อ')
+if(!read('page'))tell('แตะซ้ายเพื่อย้อนกลับ  ·  แตะขวาเพื่อไปต่อ')
 go(n,true)

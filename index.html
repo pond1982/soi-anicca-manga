@@ -8,9 +8,9 @@
 <meta name="description" content="สยาม พ.ศ. ๓๒๙๐ เรือเที่ยวหกโมงเช้า ผู้โดยสารเจ็ดคน และโทรศัพท์ที่ดังอยู่ในห้องเดียวกัน อ่านมังงะไทยจากขวาไปซ้าย">
 <meta property="og:title" content="กรุณาแจ้งญาติ · ซอยอนิจจา">
 <meta property="og:image" content="https://pond1982.github.io/soi-anicca-manga/pages/001.png">
-<link rel="stylesheet" href="reader.css">
+<link rel="stylesheet" href="reader.css?v=2">
 <script src="book.js" defer></script>
-<script src="reader.js" defer></script>
+<script src="reader.js?v=2" defer></script>
 </head>
 <body>
 <header>
@@ -25,9 +25,9 @@
 <main id="paper" tabindex="0" aria-label="หน้ามังงะ"><noscript>โปรดเปิด JavaScript เพื่ออ่านมังงะ</noscript></main>
 <footer>
 <div id="progress"></div>
-<button id="next" aria-label="หน้าถัดไป"><svg viewBox="0 0 24 24"><path d="M21 12H3m8-8-8 8 8 8"/></svg><span>ถัดไป</span></button>
+<button id="prev" aria-label="หน้าก่อน"><svg viewBox="0 0 24 24"><path d="M21 12H3m8-8-8 8 8 8"/></svg><span>ย้อนกลับ</span></button>
 <button id="loc" title="เลือกหน้า"><span id="chapter"></span><span id="count" aria-live="polite"></span></button>
-<button id="prev" aria-label="หน้าก่อน"><span>ย้อนกลับ</span><svg viewBox="0 0 24 24"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></button>
+<button id="next" aria-label="หน้าถัดไป"><span>ถัดไป</span><svg viewBox="0 0 24 24"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></button>
 </footer>
 <div id="notice" role="status" hidden></div>
 <dialog aria-labelledby="heading">
@@ -36,6 +36,6 @@
 <div class="sub">สยาม · การหมุนรอบที่แปด · พ.ศ. ๓๒๙๐</div>
 <nav></nav>
 <form><label for="position">ไปหน้า</label><input type="number" inputmode="numeric" id="position" min="1" required><button type="submit">ไป</button></form>
-<p>อ่านช่องจากขวาไปซ้าย กด ← เพื่อไปหน้าถัดไป หรือปัดไปทางขวา</p>
+<p>อ่านช่องจากขวาไปซ้าย ไปหน้าถัดไปด้วยการแตะด้านขวา กด → หรือปัดไปทางซ้าย</p>
 </dialog>
 </body></html>
